@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CellProof — B2B Interactive BMS Health & PDF Certificate Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 pb-12 antialiased">
+
+  <!-- Sticky Top B2B Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold">
+          ⚡
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-base text-white">CellProof</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              45-Sec B2B Pitch Demo
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">
+            Raw Bluetooth BMS Bytes → Electrochemistry Diagnosis → White-Label PDF Certificate
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 w-full sm:w-auto">
+        <span class="text-emerald-400 text-sm">🏢</span>
+        <div class="flex flex-col flex-1 sm:w-60">
+          <label class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+            White-Label Partner Brand (Live on PDF)
+          </label>
+          <input
+            id="brandInputTop"
+            type="text"
+            value="Apex Solar & Lithium"
+            placeholder="Type prospect company name..."
+            class="bg-transparent text-xs font-semibold text-white focus:outline-none placeholder:text-slate-600"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left Column: Scenario Switcher & Pitch Context -->
+    <section class="lg:col-span-5 space-y-4">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+            1. Select Live Battery Scenario
+          </span>
+          <span class="text-[11px] text-slate-400 font-mono">Simulated BLE Hex</span>
+        </div>
+        <div id="scenarioButtons" class="space-y-2.5"></div>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/25 rounded-2xl p-4 space-y-3">
+        <div class="text-emerald-300 text-xs font-bold uppercase tracking-wider">
+          💰 Why B2B Clients Buy This Scenario
+        </div>
+        <p id="pitchHookText" class="text-sm text-slate-200 leading-relaxed"></p>
+        <div class="pt-2 border-t border-slate-800/80 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/70">
+            <div class="text-xs font-bold text-white">Zero Dongles</div>
+            <div class="text-[11px] text-slate-400">Direct JBD/JK BLE</div>
+          </div>
+          <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/70">
+            <div class="text-xs font-bold text-white">100% Offline</div>
+            <div class="text-[11px] text-slate-400">Field-Ready PDF</div>
+          </div>
+          <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/70">
+            <div class="text-xs font-bold text-white">White-Label</div>
+            <div class="text-[11px] text-slate-400">Client Brand Logo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Certificate Sign-Off Customization
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">Partner / Installer Brand</label>
+            <input id="brandInputSide" type="text" value="Apex Solar & Lithium"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">Technician / Bench ID</label>
+            <input id="inspectorInput" type="text" value="Tech #04 - Warranty & QC"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Mobile Frame -->
+    <section class="lg:col-span-7">
+      <div class="bg-slate-900/95 border-2 border-slate-800 rounded-[28px] shadow-2xl overflow-hidden max-w-xl mx-auto">
+        <div class="bg-slate-950 px-5 pt-4 pb-3 border-b border-slate-800/90">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <div id="protocolBadge" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400"></div>
+              <h2 id="phoneHeaderBrand" class="text-base font-bold text-white mt-0.5">Apex Solar & Lithium Diagnostics</h2>
+            </div>
+            <div class="text-right">
+              <div id="packSerialText" class="text-xs font-mono text-slate-300 font-semibold"></div>
+              <div id="packModelText" class="text-[11px] text-slate-500"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 p-1 bg-slate-900 rounded-xl border border-slate-800">
+            <button id="btnRaw" class="py-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200">
+              📟 Raw BMS Numbers (40+)
+            </button>
+            <button id="btnDiag" class="py-2 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow">
+              🧪 Chemistry Diagnosis
+            </button>
+          </div>
+        </div>
+
+        <div id="appViewport" class="p-5 space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Real JBD Checksum & Hex Builder ---
+    function computeJbdChecksum(bytes) {
+      const sum = bytes.reduce((a, b) => a + (b & 0xff), 0);
+      return (0x10000 - (sum & 0xffff)) & 0xffff;
+    }
+    function pushU16(arr, val) {
+      const v = Math.round(val) & 0xffff;
+      arr.push((v >> 8) & 0xff, v & 0xff);
+    }
+    function toHexStr(bytes) {
+      return bytes.map(b => (b & 0xff).toString(16).toUpperCase().padStart(2, '0')).join(' ');
+    }
+    function buildFrames(t) {
+      const p = [];
+      pushU16(p, t.packVoltageV * 100);
+      pushU16(p, t.currentA < 0 ? 0x10000 + Math.round(t.currentA * 100) : Math.round(t.currentA * 100));
+      pushU16(p, t.remainingCapacityAh * 100);
+      pushU16(p, t.nominalCapacityAh * 100);
+      pushU16(p, t.cycleCount);
+      pushU16(p, 0x2C83);
+      pushU16(p, t.balanceActiveMask);
+      pushU16(p, 0);
+      pushU16(p, t.protectionBitmask);
+      p.push(0x24, t.bmsReportedSocPct, (t.mosfetChargeOn ? 1 : 0) | (t.mosfetDischargeOn ? 2 : 0), t.cellVoltagesMv.length, t.tempsC.length);
+      t.tempsC.forEach(tc => pushU16(p, Math.round(tc * 10 + 2731)));
+      const hb = [0x03, 0x00, p.length, ...p];
+      const crc = computeJbdChecksum(hb.slice(1));
+      const basicHex = toHexStr([0xDD, ...hb, (crc >> 8) & 0xff, crc & 0xff, 0x77]);
+
+      const cp = [];
+      t.cellVoltagesMv.forEach(mv => pushU16(cp, mv));
+      const chb = [0x04, 0x00, cp.length, ...cp];
+      const ccrc = computeJbdChecksum(chb.slice(1));
+      const cellHex = toHexStr([0xDD, ...chb, (ccrc >> 8) & 0xff, ccrc & 0xff, 0x77]);
+      return { basicHex, cellHex, crcHex: '0x' + crc.toString(16).toUpperCase().padStart(4, '0') };
+    }
+
+    const SCENARIOS = [
+      {
+        id: 'weak_cell',
+        badge: 'Scenario 1 · Silent Drift',
+        title: 'Hidden Weak Cell #4',
+        subtitle: 'BMS says "84% OK" — Cell #4 sags 94 mV under load',
+        b2bPitchHook: 'Catches unbalanced or aging cells during routine maintenance or used-battery trade-in BEFORE the customer inverter trips at night.',
+        telemetry: {
+          packSerial: 'LFP-24200-PK0842',
+          packModel: '25.6V 200Ah Wall-Mount Solar Pack (8S)',
+          bmsProtocol: 'JBD-SP08S020 (BLE)',
+          chemistry: 'LiFePO4 (LFP)',
+          nominalVoltageV: 25.6,
+          nominalCapacityAh: 200,
+          remainingCapacityAh: 168.0,
+          bmsReportedSocPct: 84,
+          packVoltageV: 26.06,
+          restingVoltageV: 26.82,
+          currentA: -42.5,
+          cellVoltagesMv: [3268, 3271, 3265, 3178, 3272, 3269, 3266, 3270],
+          tempsC: [33.4, 31.8, 32.1],
+          cycleCount: 312,
+          mosfetChargeOn: true,
+          mosfetDischargeOn: true,
+          balanceActiveMask: 0x0000,
+          protectionBitmask: 0x0000,
+          protectionCounters: { cellOvervoltage: 0, cellUndervoltage: 0, packOvervoltage: 0, packUndervoltage: 0, chargeOvertemp: 0, chargeUndertemp: 0, dischargeOvertemp: 0, dischargeOvercurrent: 0, shortCircuit: 0 }
+        }
+      },
+      {
+        id: 'warranty_abuse',
+        badge: 'Scenario 2 · Warranty Dispute',
+        title: 'Customer Abuse Catcher',
+        subtitle: '14x Deep Over-Discharge & 54.2°C Thermal Abuse',
+        b2bPitchHook: 'Saves battery brands & solar installers thousands by proving whether a dead return failed from manufacturing defect vs. customer abuse.',
+        telemetry: {
+          packSerial: 'LFP-12280-WR9104',
+          packModel: '12.8V 280Ah Backup / RV Pack (4S)',
+          bmsProtocol: 'JBD-AP21S001 (BLE)',
+          chemistry: 'LiFePO4 (LFP)',
+          nominalVoltageV: 12.8,
+          nominalCapacityAh: 280,
+          remainingCapacityAh: 156.8,
+          bmsReportedSocPct: 56,
+          packVoltageV: 12.06,
+          restingVoltageV: 13.02,
+          currentA: -65.0,
+          cellVoltagesMv: [3045, 2938, 3062, 3015],
+          tempsC: [54.2, 51.6, 52.4],
+          cycleCount: 684,
+          mosfetChargeOn: true,
+          mosfetDischargeOn: false,
+          balanceActiveMask: 0x0005,
+          protectionBitmask: 0x0082,
+          protectionCounters: { cellOvervoltage: 2, cellUndervoltage: 9, packOvervoltage: 1, packUndervoltage: 5, chargeOvertemp: 3, chargeUndertemp: 1, dischargeOvertemp: 4, dischargeOvercurrent: 6, shortCircuit: 2 }
+        }
+      },
+      {
+        id: 'healthy',
+        badge: 'Scenario 3 · Install Sign-Off',
+        title: 'Healthy Grade-A Pack',
+        subtitle: '98/100 Score · 11 mV Spread · Handover Proof',
+        b2bPitchHook: 'Gives installers & battery sellers a branded 1-page Commissioning Certificate at customer handover to stand out as a premium brand.',
+        telemetry: {
+          packSerial: 'LFP-24100-NW2091',
+          packModel: '25.6V 100Ah Home Solar Pack (8S)',
+          bmsProtocol: 'JBD-SP08S020 (BLE)',
+          chemistry: 'LiFePO4 (LFP)',
+          nominalVoltageV: 25.6,
+          nominalCapacityAh: 100,
+          remainingCapacityAh: 92.4,
+          bmsReportedSocPct: 92,
+          packVoltageV: 26.55,
+          restingVoltageV: 26.78,
+          currentA: -28.0,
+          cellVoltagesMv: [3318, 3321, 3315, 3319, 3322, 3314, 3325, 3320],
+          tempsC: [28.4, 27.1, 27.5],
+          cycleCount: 46,
+          mosfetChargeOn: true,
+          mosfetDischargeOn: true,
+          balanceActiveMask: 0x0000,
+          protectionBitmask: 0x0000,
+          protectionCounters: { cellOvervoltage: 0, cellUndervoltage: 0, packOvervoltage: 0, packUndervoltage: 0, chargeOvertemp: 0, chargeUndertemp: 0, dischargeOvertemp: 0, dischargeOvercurrent: 0, shortCircuit: 0 }
+        }
+      }
+    ];
+
+    SCENARIOS.forEach(s => {
+      const f = buildFrames(s.telemetry);
+      s.telemetry.rawHexBasicFrame = f.basicHex;
+      s.telemetry.rawHexCellFrame = f.cellHex;
+      s.telemetry.checksumHex = f.crcHex;
+    });
+
+    function runDiagnosis(t) {
+      const cells = t.cellVoltagesMv;
+      let minMv = cells[0], maxMv = cells[0], weakIdx = 0, sum = 0;
+      cells.forEach((mv, i) => {
+        sum += mv;
+        if (mv < minMv) { minMv = mv; weakIdx = i; }
+        if (mv > maxMv) maxMv = mv;
+      });
+      const avgCellMv = Math.round(sum / cells.length);
+      const deltaVMv = maxMv - minMv;
+      const weakestCellIndex = weakIdx + 1;
+
+      let imbalance;
+      if (deltaVMv < 30) {
+        imbalance = { label: 'Cell Balance (ΔV)', metricValue: `${deltaVMv} mV`, status: 'pass', detail: `Tight cell matching across all ${cells.length}S cells (< 30 mV threshold).`, deduction: deltaVMv > 15 ? 2 : 0 };
+      } else if (deltaVMv <= 80) {
+        imbalance = { label: 'Cell Balance (ΔV)', metricValue: `${deltaVMv} mV`, status: 'warn', detail: `Moderate drift. Cell #${weakestCellIndex} (${minMv} mV) lags pack avg (${avgCellMv} mV).`, deduction: Math.round(12 + ((deltaVMv - 30) / 50) * 12) };
+      } else {
+        imbalance = { label: 'Cell Balance (ΔV)', metricValue: `${deltaVMv} mV`, status: 'fail', detail: `Critical imbalance (> 80 mV). Weak Cell #${weakestCellIndex} (${minMv} mV) causes early cutoff under load.`, deduction: Math.min(38, Math.round(26 + ((deltaVMv - 80) / 80) * 12)) };
+      }
+
+      const absI = Math.max(1, Math.abs(t.currentA));
+      const sagMv = Math.max(0, Math.round((t.restingVoltageV - t.packVoltageV) * 1000));
+      const dcir = Number(((sagMv / absI) / cells.length).toFixed(2));
+
+      let voltageSag;
+      if (dcir <= 1.6) {
+        voltageSag = { label: 'Load Sag (R_proxy)', metricValue: `${dcir} mΩ/cell`, status: 'pass', detail: `Low voltage drop (${sagMv} mV @ ${absI}A load). Internal cell impedance is crisp.`, deduction: dcir > 1.1 ? 2 : 0 };
+      } else if (dcir <= 3.2) {
+        voltageSag = { label: 'Load Sag (R_proxy)', metricValue: `${dcir} mΩ/cell`, status: 'warn', detail: `Elevated load sag (${sagMv} mV drop @ ${absI}A). Rising resistance on Cell #${weakestCellIndex}.`, deduction: Math.round(10 + ((dcir - 1.6) / 1.6) * 12) };
+      } else {
+        voltageSag = { label: 'Load Sag (R_proxy)', metricValue: `${dcir} mΩ/cell`, status: 'fail', detail: `Severe load sag (${sagMv} mV drop @ ${absI}A). High internal cell degradation; inverter trip likely.`, deduction: Math.min(32, Math.round(24 + (dcir - 3.2) * 4)) };
+      }
+
+      const pc = t.protectionCounters;
+      const deepUVP = pc.cellUndervoltage + pc.packUndervoltage;
+      const therm = pc.chargeOvertemp + pc.dischargeOvertemp + pc.chargeUndertemp;
+      const totalAbuse = deepUVP + therm + pc.shortCircuit + pc.dischargeOvercurrent + pc.cellOvervoltage + pc.packOvervoltage;
+      const maxT = Math.max(...t.tempsC);
+      const cycDed = t.cycleCount > 1000 ? 5 : t.cycleCount > 400 ? 2 : 0;
+
+      let abuse;
+      if (totalAbuse === 0 && maxT < 42) {
+        abuse = { label: 'Abuse & Thermal Audit', metricValue: `0 Faults · ${t.cycleCount} Cyc`, status: 'pass', detail: `Zero deep-discharge, over-temp, or short-circuit events across ${t.cycleCount} cycles.`, deduction: cycDed };
+      } else {
+        abuse = { label: 'Abuse & Thermal Audit', metricValue: `${totalAbuse} Abuse Logs · ${maxT}°C`, status: 'fail', detail: `BMS logged ${deepUVP}x deep over-discharge cutoffs, ${therm}x thermal events, and ${pc.shortCircuit}x short-circuit trips.`, deduction: Math.min(34, 18 + deepUVP + therm * 2 + pc.shortCircuit * 3 + cycDed) };
+      }
+
+      const score = Math.max(18, Math.min(100, 100 - (imbalance.deduction + voltageSag.deduction + abuse.deduction)));
+      const tier = score >= 80 ? 'Healthy' : score >= 50 ? 'Needs Attention' : 'Weak / Replace Soon';
+
+      let warrantyStatus, warrantyLabel, headline, summary, action, illusion = null;
+      if (deepUVP >= 5 || therm >= 3) {
+        warrantyStatus = 'ABUSE';
+        warrantyLabel = 'WARRANTY VOID RISK - EXTERNAL ABUSE DETECTED';
+        headline = `Severe Abuse & Thermal Degradation (${score}/100)`;
+        summary = `Permanent resistance rise (${dcir} mΩ/cell) and ${deltaVMv} mV spread caused by ${deepUVP}x deep over-discharge cutoffs and ${maxT}°C thermal stress.`;
+        action = `Reject free cell replacement; attach this signed Abuse Audit PDF to claim ticket and check customer inverter cutoff settings.`;
+        illusion = `Default BMS screen shows "${t.bmsReportedSocPct}% SoC", hiding ${totalAbuse} hardware abuse logs and ${sagMv} mV load sag.`;
+      } else if (tier === 'Needs Attention') {
+        warrantyStatus = 'SERVICE';
+        warrantyLabel = `SERVICEABLE - ACTIVE BALANCING / CELL #${weakestCellIndex} CHECK`;
+        headline = `Cell #${weakestCellIndex} Weak — Active Balancing Needed (${score}/100)`;
+        summary = `7 cells hold ~${maxMv} mV, but Cell #${weakestCellIndex} sags to ${minMv} mV under ${absI}A load (ΔV = ${deltaVMv} mV), cutting usable backup capacity early.`;
+        action = `Attach 5A active balancer or top-balance Cell #${weakestCellIndex} to 3.60V, then re-verify after 24h rest.`;
+        illusion = `Default Chinese BMS reports "${t.bmsReportedSocPct}% SoC — Normal", completely masking Cell #${weakestCellIndex}'s ${deltaVMv} mV sag.`;
+      } else {
+        warrantyStatus = 'CLEAN';
+        warrantyLabel = 'CERTIFIED HEALTHY - INSTALLATION / RESALE APPROVED';
+        headline = `Grade-A Pack Health — Ready for Handover (${score}/100)`;
+        summary = `Excellent cell uniformity (ΔV = ${deltaVMv} mV) and crisp load response (${dcir} mΩ/cell @ ${absI}A) with zero protection faults.`;
+        action = `No service needed. Export signed PDF Health Certificate for customer handover / warranty baseline.`;
+      }
+
+      return { score, tier, warrantyStatus, warrantyLabel, headline, summary, action, illusion, minMv, maxMv, avgCellMv, deltaVMv, weakestCellIndex, sagMv, dcir, checks: [imbalance, voltageSag, abuse] };
+    }
+
+    let currentScenarioId = 'weak_cell';
+    let currentView = 'diagnosis';
+    let brandName = 'Apex Solar & Lithium';
+
+    const brandTop = document.getElementById('brandInputTop');
+    const brandSide = document.getElementById('brandInputSide');
+    function syncBrand(val) {
+      brandName = val;
+      brandTop.value = val;
+      brandSide.value = val;
+      renderAll();
+    }
+    brandTop.addEventListener('input', e => syncBrand(e.target.value));
+    brandSide.addEventListener('input', e => syncBrand(e.target.value));
+
+    document.getElementById('btnRaw').addEventListener('click', () => { currentView = 'raw'; renderAll(); });
+    document.getElementById('btnDiag').addEventListener('click', () => { currentView = 'diagnosis'; renderAll(); });
+
+    function pdfSafe(str) {
+      return String(str).replace(/Δ/g, 'Delta-').replace(/Ω/g, 'Ohm').replace(/·/g, '|').replace(/—/g, '-').replace(/–/g, '-');
+    }
+
+    window.downloadCertificate = function() {
+      const sc = SCENARIOS.find(s => s.id === currentScenarioId);
+      const t = sc.telemetry;
+      const d = runDiagnosis(t);
+      const inspector = document.getElementById('inspectorInput').value || 'Field Tech #01';
+      const brand = (brandName || 'CellProof Partner').trim();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const now = new Date();
+      const ts = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      const certId = `CP-${now.getFullYear()}-${t.packSerial.slice(-6)}`;
+
+      doc.setFillColor(15, 23, 42);
+      doc.rect(0, 0, 210, 36, 'F');
+      const tc = d.tier === 'Healthy' ? [16, 185, 129] : d.tier === 'Needs Attention' ? [217, 119, 6] : [220, 38, 38];
+      doc.setFillColor(...tc);
+      doc.rect(0, 36, 210, 2, 'F');
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text(pdfSafe(brand.toUpperCase()), 14, 15);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(148, 163, 184);
+      doc.text('LiFePO4 Electrochemistry Diagnostic & Official Warranty Audit Certificate', 14, 22);
+      doc.text(`Inspector: ${pdfSafe(inspector)}  |  BMS Frame CRC: ${t.checksumHex} (Verified)`, 14, 28.5);
+
+      doc.setTextColor(226, 232, 240);
+      doc.setFont('courier', 'bold');
+      doc.setFontSize(9.5);
+      doc.text(`CERT ID: ${certId}`, 196, 15, { align: 'right' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(148, 163, 184);
+      doc.text(ts, 196, 22, { align: 'right' });
+      doc.text('Offline Hardware-Verified Report', 196, 28.5, { align: 'right' });
+
+      let y = 45;
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(14, y, 182, 22, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text('BATTERY PACK MODEL', 19, y + 6.5);
+      doc.text('SERIAL NUMBER', 85, y + 6.5);
+      doc.text('PROTOCOL / CYCLES', 132, y + 6.5);
+      doc.text('LIVE LOAD STATE', 191, y + 6.5, { align: 'right' });
+
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(pdfSafe(t.packModel), 19, y + 13.5);
+      doc.setFont('courier', 'bold');
+      doc.text(pdfSafe(t.packSerial), 85, y + 13.5);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`${pdfSafe(t.bmsProtocol)} (${t.cycleCount} cyc)`, 132, y + 13.5);
+      doc.text(`${t.packVoltageV.toFixed(2)}V @ ${t.currentA.toFixed(1)}A`, 191, y + 13.5, { align: 'right' });
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Chemistry: ${t.chemistry}  |  Nominal: ${t.nominalVoltageV}V ${t.nominalCapacityAh}Ah  |  BMS Reported SoC: ${t.bmsReportedSocPct}%  |  Peak Temp: ${Math.max(...t.tempsC)}\u00B0C`, 19, y + 19.5);
+
+      y = 73;
+      const tbg = d.tier === 'Healthy' ? [236, 253, 245] : d.tier === 'Needs Attention' ? [255, 251, 235] : [254, 242, 242];
+      doc.setFillColor(...tbg);
+      doc.setDrawColor(...tc);
+      doc.roundedRect(14, y, 182, 34, 2.5, 2.5, 'FD');
+      doc.setFillColor(...tc);
+      doc.roundedRect(19, y + 4.5, 34, 25, 2, 2, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.text(`${d.score}`, 36, y + 17, { align: 'center' });
+      doc.setFontSize(8);
+      doc.text('OUT OF 100', 36, y + 24, { align: 'center' });
+
+      doc.setTextColor(...tc);
+      doc.setFontSize(9);
+      doc.text(pdfSafe(d.warrantyLabel), 58, y + 9);
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(12);
+      doc.text(pdfSafe(d.headline), 58, y + 16);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.8);
+      doc.setTextColor(51, 65, 85);
+      doc.text(doc.splitTextToSize(pdfSafe(d.summary), 133), 58, y + 22);
+
+      y = 114;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text('1. Electrochemistry Diagnostic Breakdown', 14, y);
+      y += 4;
+
+      d.checks.forEach(chk => {
+        doc.setFillColor(255, 255, 255);
+        doc.setDrawColor(226, 232, 240);
+        doc.roundedRect(14, y, 182, 16, 1.5, 1.5, 'FD');
+        const bc = chk.status === 'pass' ? [16, 185, 129] : chk.status === 'warn' ? [217, 119, 6] : [220, 38, 38];
+        doc.setFillColor(...bc);
+        doc.roundedRect(17, y + 3, 16, 5.5, 1, 1, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.text(chk.status.toUpperCase(), 25, y + 6.8, { align: 'center' });
+        doc.setTextColor(15, 23, 42);
+        doc.setFontSize(9.5);
+        doc.text(pdfSafe(chk.label), 36, y + 6.8);
+        doc.setFont('courier', 'bold');
+        doc.text(pdfSafe(chk.metricValue), 192, y + 6.8, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(71, 85, 105);
+        doc.text(doc.splitTextToSize(pdfSafe(chk.detail), 174)[0], 17, y + 13);
+        y += 18.5;
+      });
+
+      y += 3;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(`2. Cell-by-Cell Millivolt Profile (${t.cellVoltagesMv.length}S | Avg: ${d.avgCellMv} mV | Delta-V: ${d.deltaVMv} mV)`, 14, y);
+      y += 4;
+      const boxH = Math.max(28, t.cellVoltagesMv.length * 6.2 + 6);
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(14, y, 182, boxH, 2, 2, 'FD');
+
+      let cy = y + 6;
+      t.cellVoltagesMv.forEach((mv, i) => {
+        const cNum = i + 1;
+        const weak = cNum === d.weakestCellIndex && d.deltaVMv >= 30;
+        doc.setFont('courier', weak ? 'bold' : 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(weak ? 220 : 51, weak ? 38 : 65, weak ? 38 : 85);
+        doc.text(`Cell #${cNum}`, 18, cy);
+        doc.setFillColor(226, 232, 240);
+        doc.rect(36, cy - 3.2, 122, 3.8, 'F');
+        const norm = Math.max(0.12, Math.min(1, (mv - 2850) / 600));
+        doc.setFillColor(...(weak ? [220, 38, 38] : d.deltaVMv < 30 ? [16, 185, 129] : [14, 165, 233]));
+        doc.rect(36, cy - 3.2, 122 * norm, 3.8, 'F');
+        doc.text(`${mv} mV${weak ? ' [WEAK]' : ''}`, 192, cy, { align: 'right' });
+        cy += 6;
+      });
+
+      y += boxH + 6;
+      const pc = t.protectionCounters;
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(203, 213, 225);
+      doc.roundedRect(14, y, 182, 26, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text('BMS Hardware Abuse Counters:', 18, y + 6);
+      doc.setFont('courier', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(51, 65, 85);
+      doc.text(`Cell UVP (Over-Discharge): ${pc.cellUndervoltage}  |  Pack UVP: ${pc.packUndervoltage}  |  Over-Temp: ${pc.chargeOvertemp + pc.dischargeOvertemp}  |  Sub-Zero Charge: ${pc.chargeUndertemp}  |  Short-Circuit: ${pc.shortCircuit}`, 18, y + 11.5);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text('Recommended Technician / Warranty Action:', 18, y + 17.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(51, 65, 85);
+      doc.text(doc.splitTextToSize(pdfSafe(d.action), 174).slice(0, 2), 18, y + 22);
+
+      doc.setDrawColor(226, 232, 240);
+      doc.line(14, 282, 196, 282);
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Issued by ${pdfSafe(brand)} via CellProof Electrochemistry Engine (V1.0)`, 14, 287);
+      doc.text(`Certificate ${certId}`, 196, 287, { align: 'right' });
+
+      const clean = brand.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+      doc.save(`${clean || 'CellProof'}-Battery-Certificate-${t.packSerial}.pdf`);
+    };
+
+    function renderAll() {
+      const scButtons = document.getElementById('scenarioButtons');
+      scButtons.innerHTML = SCENARIOS.map(s => {
+        const sd = runDiagnosis(s.telemetry);
+        const sel = s.id === currentScenarioId;
+        const badgeCls = sd.tier === 'Healthy'
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : sd.tier === 'Needs Attention'
+          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+          : 'bg-red-500/15 text-red-300 border-red-500/30';
+        return `
+          <button onclick="selectScenario('${s.id}')" class="w-full text-left p-3.5 rounded-xl border transition-all ${sel ? 'bg-slate-800/95 border-emerald-500/60 ring-1 ring-emerald-500/40' : 'bg-slate-950/60 border-slate-800/90 hover:border-slate-700'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${s.badge}</span>
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md border ${badgeCls}">${sd.score}/100</span>
+            </div>
+            <div class="font-bold text-sm text-white">${s.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${s.subtitle}</div>
+          </button>`;
+      }).join('');
+
+      const active = SCENARIOS.find(s => s.id === currentScenarioId);
+      const t = active.telemetry;
+      const d = runDiagnosis(t);
+
+      document.getElementById('pitchHookText').textContent = active.b2bPitchHook;
+      document.getElementById('protocolBadge').textContent = `● Connected · ${t.bmsProtocol}`;
+      document.getElementById('phoneHeaderBrand').textContent = `${brandName || 'CellProof'} Diagnostics`;
+      document.getElementById('packSerialText').textContent = t.packSerial;
+      document.getElementById('packModelText').textContent = t.packModel;
+
+      const btnRaw = document.getElementById('btnRaw');
+      const btnDiag = document.getElementById('btnDiag');
+      if (currentView === 'raw') {
+        btnRaw.className = 'py-2 rounded-lg text-xs font-semibold transition bg-slate-800 text-amber-300 shadow border border-amber-500/30';
+        btnDiag.className = 'py-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200';
+      } else {
+        btnRaw.className = 'py-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200';
+        btnDiag.className = 'py-2 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow';
+      }
+
+      const vp = document.getElementById('appViewport');
+      if (currentView === 'raw') {
+        const pc = t.protectionCounters;
+        const regs = [
+          ['REG_PACK_V', `${t.packVoltageV.toFixed(2)} V`], ['REG_CURR_I', `${t.currentA.toFixed(1)} A`],
+          ['REG_REM_CAP', `${t.remainingCapacityAh} Ah`], ['REG_RSOC', `${t.bmsReportedSocPct}%`],
+          ['REG_CYCLES', `${t.cycleCount}`], ['DSG_MOS_ST', t.mosfetDischargeOn ? '0x01 ON' : '0x00 OFF'],
+          ['CNT_CELL_UVP', `${pc.cellUndervoltage}`], ['CNT_PACK_UVP', `${pc.packUndervoltage}`],
+          ['CNT_CHG_OTP', `${pc.chargeOvertemp}`], ['CNT_DSG_OTP', `${pc.dischargeOvertemp}`],
+          ['CNT_CHG_UTP', `${pc.chargeUndertemp}`], ['CNT_SCT_ERR', `${pc.shortCircuit}`]
+        ];
+        vp.innerHTML = `
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-100 leading-relaxed">
+            <strong class="text-amber-300">What Default Chinese BMS Apps Show:</strong> 40+ raw technical registers & hex packets. Notice how RSOC says <span class="underline font-mono font-bold">${t.bmsReportedSocPct}%</span> without explaining weak cells or warranty abuse.
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1.5">
+            <div class="flex justify-between text-emerald-400 font-semibold mb-1">
+              <span>BLE Notify ${t.bmsProtocol}</span>
+              <span>CRC ${t.checksumHex} ✓</span>
+            </div>
+            <div class="text-slate-300 break-all"><span class="text-slate-500">[0x03]</span> ${t.rawHexBasicFrame}</div>
+            <div class="text-slate-300 break-all"><span class="text-slate-500">[0x04]</span> ${t.rawHexCellFrame}</div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 font-mono text-xs">
+            ${t.cellVoltagesMv.map((mv, i) => `<div class="bg-slate-950 border border-slate-800 rounded px-2 py-1.5"><span class="text-[10px] text-slate-500 block">C0${i+1}</span>${mv} mV</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+            ${regs.map(([k,v]) => `<div class="bg-slate-950 border border-slate-800 rounded px-2 py-1 flex justify-between"><span class="text-slate-500">${k}</span><span>${v}</span></div>`).join('')}
+          </div>
+          <button onclick="switchToDiag()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+            Run Electrochemistry Diagnosis →
+          </button>`;
+        return;
+      }
+
+      const strokeColor = d.tier === 'Healthy' ? '#10b981' : d.tier === 'Needs Attention' ? '#f59e0b' : '#ef4444';
+      const r = 50, circ = 2 * Math.PI * r, offset = circ - (d.score / 100) * circ;
+      const wBadgeCls = d.warrantyStatus === 'CLEAN'
+        ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+        : d.warrantyStatus === 'SERVICE'
+        ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+        : 'bg-red-500/10 text-red-300 border-red-500/30';
+
+      vp.innerHTML = `
+        ${d.illusion ? `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-xs text-amber-100"><strong class="text-amber-300">⚠️ Silent BMS Drift Caught:</strong> ${d.illusion}</div>` : ''}
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+          <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="${r}" stroke="rgba(148,163,184,0.15)" stroke-width="10" fill="transparent"/>
+              <circle cx="60" cy="60" r="${r}" stroke="${strokeColor}" stroke-width="10" stroke-linecap="round" fill="transparent" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-2xl font-extrabold text-white">${d.score}</span>
+              <span class="text-[10px] uppercase text-slate-400">/ 100</span>
+            </div>
+          </div>
+          <div class="space-y-1.5 text-center sm:text-left">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${wBadgeCls}">${d.warrantyLabel}</span>
+            <h3 class="text-base font-extrabold text-white leading-snug">${d.headline}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${d.summary}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2"><div class="text-[10px] text-slate-400 uppercase">Pack V</div><div class="text-sm font-mono font-bold mt-0.5">${t.packVoltageV.toFixed(2)}V</div></div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2"><div class="text-[10px] text-slate-400 uppercase">Load</div><div class="text-sm font-mono font-bold text-cyan-300 mt-0.5">${t.currentA.toFixed(1)}A</div></div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2"><div class="text-[10px] text-slate-400 uppercase">Temp</div><div class="text-sm font-mono font-bold mt-0.5 ${Math.max(...t.tempsC) >= 45 ? 'text-red-400' : ''}">${Math.max(...t.tempsC)}°C</div></div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2"><div class="text-[10px] text-slate-400 uppercase">Cycles</div><div class="text-sm font-mono font-bold mt-0.5">${t.cycleCount}</div></div>
+        </div>
+
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cell Voltages (${t.cellVoltagesMv.length}S · Avg ${d.avgCellMv} mV)</span>
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-700">ΔV = ${d.deltaVMv} mV</span>
+          </div>
+          ${t.cellVoltagesMv.map((mv, idx) => {
+            const cNum = idx + 1;
+            const weak = cNum === d.weakestCellIndex && d.deltaVMv >= 30;
+            const pct = Math.max(12, Math.min(100, ((mv - 2850) / 600) * 100));
+            const barCls = weak ? 'from-red-600 to-red-400' : d.deltaVMv < 30 ? 'from-emerald-600 to-emerald-400' : 'from-sky-600 to-cyan-400';
+            return `
+              <div class="flex items-center gap-2">
+                <span class="w-12 text-xs font-mono font-semibold ${weak ? 'text-red-400' : 'text-slate-400'}">Cell #${cNum}</span>
+                <div class="flex-1 h-4 bg-slate-800 rounded overflow-hidden relative">
+                  <div class="h-full bg-gradient-to-r ${barCls}" style="width:${pct}%"></div>
+                </div>
+                <span class="w-16 text-right text-xs font-mono ${weak ? 'text-red-300 font-bold' : 'text-slate-200'}">${(mv/1000).toFixed(3)}V</span>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="space-y-2">
+          ${d.checks.map(chk => {
+            const cls = chk.status === 'pass' ? 'border-emerald-500/25 bg-emerald-500/5' : chk.status === 'warn' ? 'border-amber-500/30 bg-amber-500/5' : 'border-red-500/30 bg-red-500/5';
+            return `<div class="border rounded-xl p-3 ${cls}">
+              <div class="flex justify-between text-xs font-bold"><span>${chk.label}</span><span class="font-mono">${chk.metricValue}</span></div>
+              <p class="text-xs text-slate-300 mt-1">${chk.detail}</p>
+            </div>`;
+          }).join('')}
+        </div>
+
+        <button onclick="downloadCertificate()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+          ⬇ Download 1-Page PDF Certificate (${brandName || 'Branded'})
+        </button>`;
+    }
+
+    window.selectScenario = function(id) { currentScenarioId = id; renderAll(); };
+    window.switchToDiag = function() { currentView = 'diagnosis'; renderAll(); };
+    renderAll();
+  </script>
+</body>
+</html>
