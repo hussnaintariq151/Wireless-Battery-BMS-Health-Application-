@@ -1,4 +1,4 @@
-# CellProof — 45-Second B2B BMS Health & PDF Certificate Demo
+# CellProof  45-Second B2B BMS Health & PDF Certificate Demo
 
 Electrochemistry-driven LiFePO4 BMS diagnostic layer & white-label PDF warranty certificate demo built for B2B outreach (solar installers, lithium pack assemblers, and battery dealers).
 
@@ -19,7 +19,4 @@ npm run build
 # Drag-and-drop the dist/ folder into Netlify Drop or connect repo to Vercel
 ```
 
-## 3. 45-Second B2B Loom Pitch Script
-1. **0–10s (Click "Raw BMS Numbers"):** *"Standard JBD/JK BMS apps dump 40 raw registers and claim '84% SoC Normal' even when a cell is failing."*
-2. **10–25s (Click "Chemistry Diagnosis" + Switch between Scenario 1 & Scenario 2):** *"CellProof runs deterministic electrochemistry checks—catching Weak Cell #4 sag early, and catching 14x Customer Deep Over-Discharge events on warranty returns."*
-3. **25–45s (Type Prospect's Company Name + Click "Download 1-Page PDF Certificate"):** *"With one tap offline, your technician generates a timestamped PDF Health & Warranty Certificate with your company's brand."*
+
